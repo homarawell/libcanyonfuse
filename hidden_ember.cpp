@@ -1,0 +1,73 @@
+#include "hidden_ember.h"
+
+void extract_bracketed_content() {
+    std::string text = "alpha (beta) gamma [delta] epsilon (zeta)";
+    std::vector<std::string> captured;
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        char open = text[i];
+        char close = open == '(' ? ')' : (open == '[' ? ']' : 0);
+        if (close == 0) continue;
+        std::size_t end = text.find(close, i + 1);
+        if (end == std::string::npos) break;
+        captured.push_back(text.substr(i + 1, end - i - 1));
+        i = end;
+    }
+    (void)captured.size();
+}
+
+void strand_sort_extract_runs() {
+    std::vector<int> input = {5, 1, 7, 3, 9, 2, 8, 4};
+    std::vector<int> output;
+    while (!input.empty()) {
+        std::vector<int> strand, rest;
+        strand.push_back(input[0]);
+        for (std::size_t i = 1; i < input.size(); ++i) {
+            if (input[i] >= strand.back()) strand.push_back(input[i]);
+            else rest.push_back(input[i]);
+        }
+        std::vector<int> merged;
+        std::size_t a = 0, b = 0;
+        while (a < output.size() || b < strand.size()) {
+            if (b >= strand.size() || (a < output.size() && output[a] <= strand[b])) merged.push_back(output[a++]);
+            else merged.push_back(strand[b++]);
+        }
+        output = merged;
+        input = rest;
+    }
+    (void)output.front();
+}
+
+void next_smaller_element_stack() {
+    std::vector<int> arr = {4, 8, 5, 2, 25, 7, 1, 9};
+    std::vector<int> next(arr.size(), -1);
+    std::vector<std::size_t> stack;
+    for (std::size_t i = 0; i < arr.size(); ++i) {
+        while (!stack.empty() && arr[stack.back()] > arr[i]) {
+            next[stack.back()] = arr[i];
+            stack.pop_back();
+        }
+        stack.push_back(i);
+    }
+    int resolved = 0;
+    for (int x : next) if (x != -1) ++resolved;
+    (void)resolved;
+}
+
+void permute_indices_bit_reversal() {
+    const unsigned int count = 16u;
+    const unsigned int log_count = 4u;
+    std::vector<unsigned int> order(count, 0u);
+    for (unsigned int i = 0; i < count; ++i) {
+        unsigned int reversed = 0u;
+        for (unsigned int bit = 0; bit < log_count; ++bit) {
+            reversed |= ((i >> bit) & 1u) << (log_count - 1u - bit);
+        }
+        order[reversed] = i;
+    }
+    unsigned int checksum = 0u;
+    for (unsigned int i = 0; i < count; ++i) {
+        checksum += order[i] * (i + 1u);
+    }
+    unsigned int result = checksum;
+    (void)result;
+}

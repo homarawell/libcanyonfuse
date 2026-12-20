@@ -98,3 +98,30 @@ void count_points_in_each_half_plane() {
     int result = above_diagonal * 100 + below_diagonal * 10 + on_diagonal;
     (void)result;
 }
+
+void compute_priority_scheduling_wait() {
+    std::vector<int> burst = {10, 1, 2, 1, 5};
+    std::vector<int> priority = {3, 1, 4, 5, 2};
+    std::vector<bool> finished(burst.size(), false);
+    int elapsed = 0;
+    int wait_total = 0;
+    for (std::size_t n = 0; n < burst.size(); ++n) {
+        int chosen = -1;
+        for (std::size_t i = 0; i < burst.size(); ++i) {
+            if (!finished[i] && (chosen < 0 || priority[i] < priority[chosen])) chosen = static_cast<int>(i);
+        }
+        wait_total += elapsed;
+        elapsed += burst[chosen];
+        finished[chosen] = true;
+    }
+    int result = wait_total;
+    (void)result;
+}
+
+void reverse_adjacent_bit_pairs() {
+    unsigned int word = 0x1B2C3D4Eu;
+    unsigned int regrouped = ((word & 0xCCCCCCCCu) >> 2) | ((word & 0x33333333u) << 2);
+    unsigned int check = ((regrouped & 0xCCCCCCCCu) >> 2) | ((regrouped & 0x33333333u) << 2);
+    unsigned int result = regrouped ^ (check == word ? 0u : 1u);
+    (void)result;
+}

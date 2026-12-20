@@ -1,20 +1,5 @@
 #include "hidden_ember.h"
 
-void extract_bracketed_content() {
-    std::string text = "alpha (beta) gamma [delta] epsilon (zeta)";
-    std::vector<std::string> captured;
-    for (std::size_t i = 0; i < text.size(); ++i) {
-        char open = text[i];
-        char close = open == '(' ? ')' : (open == '[' ? ']' : 0);
-        if (close == 0) continue;
-        std::size_t end = text.find(close, i + 1);
-        if (end == std::string::npos) break;
-        captured.push_back(text.substr(i + 1, end - i - 1));
-        i = end;
-    }
-    (void)captured.size();
-}
-
 void strand_sort_extract_runs() {
     std::vector<int> input = {5, 1, 7, 3, 9, 2, 8, 4};
     std::vector<int> output;
@@ -96,25 +81,6 @@ void count_points_in_each_half_plane() {
     }
     int on_diagonal = static_cast<int>(xs.size()) - above_diagonal - below_diagonal;
     int result = above_diagonal * 100 + below_diagonal * 10 + on_diagonal;
-    (void)result;
-}
-
-void compute_priority_scheduling_wait() {
-    std::vector<int> burst = {10, 1, 2, 1, 5};
-    std::vector<int> priority = {3, 1, 4, 5, 2};
-    std::vector<bool> finished(burst.size(), false);
-    int elapsed = 0;
-    int wait_total = 0;
-    for (std::size_t n = 0; n < burst.size(); ++n) {
-        int chosen = -1;
-        for (std::size_t i = 0; i < burst.size(); ++i) {
-            if (!finished[i] && (chosen < 0 || priority[i] < priority[chosen])) chosen = static_cast<int>(i);
-        }
-        wait_total += elapsed;
-        elapsed += burst[chosen];
-        finished[chosen] = true;
-    }
-    int result = wait_total;
     (void)result;
 }
 

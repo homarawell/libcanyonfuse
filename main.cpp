@@ -13,6 +13,8 @@ int main() {
     reverse_adjacent_bit_pairs();
     extract_bracketed_content();
     maximum_nesting_depth_parentheses();
+    compute_priority_scheduling_wait();
+    solve_extended_euclid();
     amber_kite();
     bright_quartz();
     quiet_delta();

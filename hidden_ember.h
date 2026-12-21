@@ -8,3 +8,5 @@ void count_points_in_each_half_plane();
 void reverse_adjacent_bit_pairs();
 void extract_bracketed_content();
 void maximum_nesting_depth_parentheses();
+void compute_priority_scheduling_wait();
+void solve_extended_euclid();

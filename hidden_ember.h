@@ -6,3 +6,5 @@ void next_smaller_element_stack();
 void permute_indices_bit_reversal();
 void count_points_in_each_half_plane();
 void reverse_adjacent_bit_pairs();
+void extract_bracketed_content();
+void maximum_nesting_depth_parentheses();

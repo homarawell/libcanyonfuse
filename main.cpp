@@ -11,6 +11,8 @@ int main() {
     permute_indices_bit_reversal();
     count_points_in_each_half_plane();
     reverse_adjacent_bit_pairs();
+    extract_bracketed_content();
+    maximum_nesting_depth_parentheses();
     amber_kite();
     bright_quartz();
     quiet_delta();

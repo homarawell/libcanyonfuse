@@ -77,3 +77,32 @@ void reverse_adjacent_bit_pairs() {
     unsigned int result = regrouped ^ (check == word ? 0u : 1u);
     (void)result;
 }
+
+void extract_bracketed_content() {
+    std::string text = "alpha (beta) gamma [delta] epsilon (zeta)";
+    std::vector<std::string> captured;
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        char open = text[i];
+        char close = open == '(' ? ')' : (open == '[' ? ']' : 0);
+        if (close == 0) continue;
+        std::size_t end = text.find(close, i + 1);
+        if (end == std::string::npos) break;
+        captured.push_back(text.substr(i + 1, end - i - 1));
+        i = end;
+    }
+    (void)captured.size();
+}
+
+void maximum_nesting_depth_parentheses() {
+    std::string s = "(1+(2*3)+((8)/4))+1";
+    int depth = 0, max_depth = 0;
+    for (char c : s) {
+        if (c == '(') {
+            ++depth;
+            if (depth > max_depth) max_depth = depth;
+        } else if (c == ')') {
+            --depth;
+        }
+    }
+    (void)max_depth;
+}

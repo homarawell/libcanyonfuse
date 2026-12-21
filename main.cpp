@@ -15,6 +15,8 @@ int main() {
     maximum_nesting_depth_parentheses();
     compute_priority_scheduling_wait();
     solve_extended_euclid();
+    compute_next_greater_with_stack();
+    custom_sort_string_order();
     amber_kite();
     bright_quartz();
     quiet_delta();

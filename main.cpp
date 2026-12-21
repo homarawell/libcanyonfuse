@@ -9,7 +9,6 @@ int main() {
     strand_sort_extract_runs();
     next_smaller_element_stack();
     permute_indices_bit_reversal();
-    maximum_nesting_depth_parentheses();
     count_points_in_each_half_plane();
     reverse_adjacent_bit_pairs();
     amber_kite();

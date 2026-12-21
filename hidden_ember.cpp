@@ -57,20 +57,6 @@ void permute_indices_bit_reversal() {
     (void)result;
 }
 
-void maximum_nesting_depth_parentheses() {
-    std::string s = "(1+(2*3)+((8)/4))+1";
-    int depth = 0, max_depth = 0;
-    for (char c : s) {
-        if (c == '(') {
-            ++depth;
-            if (depth > max_depth) max_depth = depth;
-        } else if (c == ')') {
-            --depth;
-        }
-    }
-    (void)max_depth;
-}
-
 void count_points_in_each_half_plane() {
     std::vector<int> xs = {1, 4, -2, 3, 0, 6};
     std::vector<int> ys = {5, 1, 2, -3, 0, 6};

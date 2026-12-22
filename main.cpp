@@ -11,9 +11,7 @@ int main() {
     permute_indices_bit_reversal();
     count_points_in_each_half_plane();
     reverse_adjacent_bit_pairs();
-    extract_bracketed_content();
     maximum_nesting_depth_parentheses();
-    compute_priority_scheduling_wait();
     solve_extended_euclid();
     compute_next_greater_with_stack();
     custom_sort_string_order();

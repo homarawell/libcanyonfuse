@@ -17,6 +17,8 @@ int main() {
     solve_extended_euclid();
     compute_next_greater_with_stack();
     custom_sort_string_order();
+    goat_latin_transform();
+    goal_parser_interpretation();
     amber_kite();
     bright_quartz();
     quiet_delta();

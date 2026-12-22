@@ -12,3 +12,5 @@ void compute_priority_scheduling_wait();
 void solve_extended_euclid();
 void compute_next_greater_with_stack();
 void custom_sort_string_order();
+void goat_latin_transform();
+void goal_parser_interpretation();

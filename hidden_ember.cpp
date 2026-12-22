@@ -170,3 +170,34 @@ void custom_sort_string_order() {
         while (freq[k] > 0) { result.push_back(static_cast<char>('a' + k)); --freq[k]; }
     (void)result;
 }
+
+void goat_latin_transform() {
+    std::string sentence = "I speak Goat Latin";
+    const std::string vowels = "aeiouAEIOU";
+    std::string result, word;
+    int index = 0;
+    for (std::size_t i = 0; i <= sentence.size(); ++i) {
+        if (i < sentence.size() && sentence[i] != ' ') { word.push_back(sentence[i]); continue; }
+        if (!word.empty()) {
+            ++index;
+            std::string converted = vowels.find(word[0]) != std::string::npos ? word : word.substr(1) + word[0];
+            converted += "ma";
+            converted.append(static_cast<std::size_t>(index), 'a');
+            if (!result.empty()) result.push_back(' ');
+            result += converted;
+            word.clear();
+        }
+    }
+    (void)result;
+}
+
+void goal_parser_interpretation() {
+    std::string command = "G()(al)";
+    std::string interpreted;
+    for (std::size_t i = 0; i < command.size();) {
+        if (command[i] == 'G') { interpreted.push_back('G'); ++i; }
+        else if (i + 1 < command.size() && command[i + 1] == ')') { interpreted.push_back('o'); i += 2; }
+        else { interpreted += "al"; i += 4; }
+    }
+    (void)interpreted;
+}

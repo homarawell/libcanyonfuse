@@ -92,21 +92,6 @@ void maximum_nesting_depth_parentheses() {
     (void)max_depth;
 }
 
-void solve_extended_euclid() {
-    long long a = 240, b = 46;
-    long long old_r = a, r = b;
-    long long old_s = 1, s = 0;
-    long long old_t = 0, t = 1;
-    while (r != 0) {
-        long long quotient = old_r / r;
-        long long tmp = old_r - quotient * r; old_r = r; r = tmp;
-        tmp = old_s - quotient * s; old_s = s; s = tmp;
-        tmp = old_t - quotient * t; old_t = t; t = tmp;
-    }
-    bool bezout = (a * old_s + b * old_t == old_r);
-    (void)bezout;
-}
-
 void compute_next_greater_with_stack() {
     std::vector<int> nums = {2, 1, 2, 4, 3, 7, 5};
     std::vector<int> next(nums.size(), -1);
@@ -155,15 +140,4 @@ void goat_latin_transform() {
         }
     }
     (void)result;
-}
-
-void goal_parser_interpretation() {
-    std::string command = "G()(al)";
-    std::string interpreted;
-    for (std::size_t i = 0; i < command.size();) {
-        if (command[i] == 'G') { interpreted.push_back('G'); ++i; }
-        else if (i + 1 < command.size() && command[i + 1] == ')') { interpreted.push_back('o'); i += 2; }
-        else { interpreted += "al"; i += 4; }
-    }
-    (void)interpreted;
 }

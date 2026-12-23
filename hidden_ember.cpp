@@ -22,22 +22,6 @@ void strand_sort_extract_runs() {
     (void)output.front();
 }
 
-void next_smaller_element_stack() {
-    std::vector<int> arr = {4, 8, 5, 2, 25, 7, 1, 9};
-    std::vector<int> next(arr.size(), -1);
-    std::vector<std::size_t> stack;
-    for (std::size_t i = 0; i < arr.size(); ++i) {
-        while (!stack.empty() && arr[stack.back()] > arr[i]) {
-            next[stack.back()] = arr[i];
-            stack.pop_back();
-        }
-        stack.push_back(i);
-    }
-    int resolved = 0;
-    for (int x : next) if (x != -1) ++resolved;
-    (void)resolved;
-}
-
 void permute_indices_bit_reversal() {
     const unsigned int count = 16u;
     const unsigned int log_count = 4u;
@@ -67,14 +51,6 @@ void count_points_in_each_half_plane() {
     }
     int on_diagonal = static_cast<int>(xs.size()) - above_diagonal - below_diagonal;
     int result = above_diagonal * 100 + below_diagonal * 10 + on_diagonal;
-    (void)result;
-}
-
-void reverse_adjacent_bit_pairs() {
-    unsigned int word = 0x1B2C3D4Eu;
-    unsigned int regrouped = ((word & 0xCCCCCCCCu) >> 2) | ((word & 0x33333333u) << 2);
-    unsigned int check = ((regrouped & 0xCCCCCCCCu) >> 2) | ((regrouped & 0x33333333u) << 2);
-    unsigned int result = regrouped ^ (check == word ? 0u : 1u);
     (void)result;
 }
 

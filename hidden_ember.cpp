@@ -78,37 +78,6 @@ void reverse_adjacent_bit_pairs() {
     (void)result;
 }
 
-void maximum_nesting_depth_parentheses() {
-    std::string s = "(1+(2*3)+((8)/4))+1";
-    int depth = 0, max_depth = 0;
-    for (char c : s) {
-        if (c == '(') {
-            ++depth;
-            if (depth > max_depth) max_depth = depth;
-        } else if (c == ')') {
-            --depth;
-        }
-    }
-    (void)max_depth;
-}
-
-void compute_next_greater_with_stack() {
-    std::vector<int> nums = {2, 1, 2, 4, 3, 7, 5};
-    std::vector<int> next(nums.size(), -1);
-    std::vector<int> pending;
-    for (int i = 0; i < static_cast<int>(nums.size()); ++i) {
-        while (!pending.empty() && nums[pending.back()] < nums[i]) {
-            next[pending.back()] = nums[i];
-            pending.pop_back();
-        }
-        pending.push_back(i);
-    }
-    int checksum = 0;
-    for (std::size_t i = 0; i < next.size(); ++i) checksum += next[i] * static_cast<int>(i + 1);
-    int result = checksum;
-    (void)result;
-}
-
 void custom_sort_string_order() {
     std::string order = "cba", s = "abcdcbad";
     int freq[26] = {0};

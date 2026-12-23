@@ -11,8 +11,6 @@ int main() {
     permute_indices_bit_reversal();
     count_points_in_each_half_plane();
     reverse_adjacent_bit_pairs();
-    maximum_nesting_depth_parentheses();
-    compute_next_greater_with_stack();
     custom_sort_string_order();
     goat_latin_transform();
     amber_kite();

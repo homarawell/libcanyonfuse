@@ -78,19 +78,6 @@ void reverse_adjacent_bit_pairs() {
     (void)result;
 }
 
-void custom_sort_string_order() {
-    std::string order = "cba", s = "abcdcbad";
-    int freq[26] = {0};
-    for (char c : s) ++freq[c - 'a'];
-    std::string result;
-    for (char o : order) {
-        while (freq[o - 'a'] > 0) { result.push_back(o); --freq[o - 'a']; }
-    }
-    for (int k = 0; k < 26; ++k)
-        while (freq[k] > 0) { result.push_back(static_cast<char>('a' + k)); --freq[k]; }
-    (void)result;
-}
-
 void goat_latin_transform() {
     std::string sentence = "I speak Goat Latin";
     const std::string vowels = "aeiouAEIOU";

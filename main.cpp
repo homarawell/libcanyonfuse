@@ -11,7 +11,6 @@ int main() {
     permute_indices_bit_reversal();
     count_points_in_each_half_plane();
     reverse_adjacent_bit_pairs();
-    custom_sort_string_order();
     goat_latin_transform();
     amber_kite();
     bright_quartz();

@@ -10,6 +10,8 @@ int main() {
     permute_indices_bit_reversal();
     count_points_in_each_half_plane();
     goat_latin_transform();
+    extract_bracketed_content();
+    next_smaller_element_stack();
     amber_kite();
     bright_quartz();
     quiet_delta();

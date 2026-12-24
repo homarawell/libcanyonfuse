@@ -73,3 +73,34 @@ void goat_latin_transform() {
     }
     (void)result;
 }
+
+void extract_bracketed_content() {
+    std::string text = "alpha (beta) gamma [delta] epsilon (zeta)";
+    std::vector<std::string> captured;
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        char open = text[i];
+        char close = open == '(' ? ')' : (open == '[' ? ']' : 0);
+        if (close == 0) continue;
+        std::size_t end = text.find(close, i + 1);
+        if (end == std::string::npos) break;
+        captured.push_back(text.substr(i + 1, end - i - 1));
+        i = end;
+    }
+    (void)captured.size();
+}
+
+void next_smaller_element_stack() {
+    std::vector<int> arr = {4, 8, 5, 2, 25, 7, 1, 9};
+    std::vector<int> next(arr.size(), -1);
+    std::vector<std::size_t> stack;
+    for (std::size_t i = 0; i < arr.size(); ++i) {
+        while (!stack.empty() && arr[stack.back()] > arr[i]) {
+            next[stack.back()] = arr[i];
+            stack.pop_back();
+        }
+        stack.push_back(i);
+    }
+    int resolved = 0;
+    for (int x : next) if (x != -1) ++resolved;
+    (void)resolved;
+}

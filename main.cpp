@@ -12,6 +12,8 @@ int main() {
     goat_latin_transform();
     extract_bracketed_content();
     next_smaller_element_stack();
+    maximum_nesting_depth_parentheses();
+    compute_priority_scheduling_wait();
     amber_kite();
     bright_quartz();
     quiet_delta();

@@ -7,3 +7,5 @@ void count_points_in_each_half_plane();
 void goat_latin_transform();
 void extract_bracketed_content();
 void next_smaller_element_stack();
+void maximum_nesting_depth_parentheses();
+void compute_priority_scheduling_wait();

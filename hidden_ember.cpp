@@ -104,3 +104,36 @@ void next_smaller_element_stack() {
     for (int x : next) if (x != -1) ++resolved;
     (void)resolved;
 }
+
+void maximum_nesting_depth_parentheses() {
+    std::string s = "(1+(2*3)+((8)/4))+1";
+    int depth = 0, max_depth = 0;
+    for (char c : s) {
+        if (c == '(') {
+            ++depth;
+            if (depth > max_depth) max_depth = depth;
+        } else if (c == ')') {
+            --depth;
+        }
+    }
+    (void)max_depth;
+}
+
+void compute_priority_scheduling_wait() {
+    std::vector<int> burst = {10, 1, 2, 1, 5};
+    std::vector<int> priority = {3, 1, 4, 5, 2};
+    std::vector<bool> finished(burst.size(), false);
+    int elapsed = 0;
+    int wait_total = 0;
+    for (std::size_t n = 0; n < burst.size(); ++n) {
+        int chosen = -1;
+        for (std::size_t i = 0; i < burst.size(); ++i) {
+            if (!finished[i] && (chosen < 0 || priority[i] < priority[chosen])) chosen = static_cast<int>(i);
+        }
+        wait_total += elapsed;
+        elapsed += burst[chosen];
+        finished[chosen] = true;
+    }
+    int result = wait_total;
+    (void)result;
+}

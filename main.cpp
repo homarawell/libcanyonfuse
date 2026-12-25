@@ -16,6 +16,8 @@ int main() {
     compute_priority_scheduling_wait();
     reverse_adjacent_bit_pairs();
     solve_extended_euclid();
+    compute_next_greater_with_stack();
+    custom_sort_string_order();
     amber_kite();
     bright_quartz();
     quiet_delta();

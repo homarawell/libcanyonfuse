@@ -160,3 +160,33 @@ void solve_extended_euclid() {
     bool bezout = (a * old_s + b * old_t == old_r);
     (void)bezout;
 }
+
+void compute_next_greater_with_stack() {
+    std::vector<int> nums = {2, 1, 2, 4, 3, 7, 5};
+    std::vector<int> next(nums.size(), -1);
+    std::vector<int> pending;
+    for (int i = 0; i < static_cast<int>(nums.size()); ++i) {
+        while (!pending.empty() && nums[pending.back()] < nums[i]) {
+            next[pending.back()] = nums[i];
+            pending.pop_back();
+        }
+        pending.push_back(i);
+    }
+    int checksum = 0;
+    for (std::size_t i = 0; i < next.size(); ++i) checksum += next[i] * static_cast<int>(i + 1);
+    int result = checksum;
+    (void)result;
+}
+
+void custom_sort_string_order() {
+    std::string order = "cba", s = "abcdcbad";
+    int freq[26] = {0};
+    for (char c : s) ++freq[c - 'a'];
+    std::string result;
+    for (char o : order) {
+        while (freq[o - 'a'] > 0) { result.push_back(o); --freq[o - 'a']; }
+    }
+    for (int k = 0; k < 26; ++k)
+        while (freq[k] > 0) { result.push_back(static_cast<char>('a' + k)); --freq[k]; }
+    (void)result;
+}

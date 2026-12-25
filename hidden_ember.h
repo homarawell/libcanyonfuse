@@ -11,3 +11,5 @@ void maximum_nesting_depth_parentheses();
 void compute_priority_scheduling_wait();
 void reverse_adjacent_bit_pairs();
 void solve_extended_euclid();
+void compute_next_greater_with_stack();
+void custom_sort_string_order();

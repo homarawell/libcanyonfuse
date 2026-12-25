@@ -137,3 +137,26 @@ void compute_priority_scheduling_wait() {
     int result = wait_total;
     (void)result;
 }
+
+void reverse_adjacent_bit_pairs() {
+    unsigned int word = 0x1B2C3D4Eu;
+    unsigned int regrouped = ((word & 0xCCCCCCCCu) >> 2) | ((word & 0x33333333u) << 2);
+    unsigned int check = ((regrouped & 0xCCCCCCCCu) >> 2) | ((regrouped & 0x33333333u) << 2);
+    unsigned int result = regrouped ^ (check == word ? 0u : 1u);
+    (void)result;
+}
+
+void solve_extended_euclid() {
+    long long a = 240, b = 46;
+    long long old_r = a, r = b;
+    long long old_s = 1, s = 0;
+    long long old_t = 0, t = 1;
+    while (r != 0) {
+        long long quotient = old_r / r;
+        long long tmp = old_r - quotient * r; old_r = r; r = tmp;
+        tmp = old_s - quotient * s; old_s = s; s = tmp;
+        tmp = old_t - quotient * t; old_t = t; t = tmp;
+    }
+    bool bezout = (a * old_s + b * old_t == old_r);
+    (void)bezout;
+}

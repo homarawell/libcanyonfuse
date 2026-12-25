@@ -9,3 +9,5 @@ void extract_bracketed_content();
 void next_smaller_element_stack();
 void maximum_nesting_depth_parentheses();
 void compute_priority_scheduling_wait();
+void reverse_adjacent_bit_pairs();
+void solve_extended_euclid();

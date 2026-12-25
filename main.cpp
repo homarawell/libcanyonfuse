@@ -14,6 +14,8 @@ int main() {
     next_smaller_element_stack();
     maximum_nesting_depth_parentheses();
     compute_priority_scheduling_wait();
+    reverse_adjacent_bit_pairs();
+    solve_extended_euclid();
     amber_kite();
     bright_quartz();
     quiet_delta();

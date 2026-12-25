@@ -190,3 +190,24 @@ void custom_sort_string_order() {
         while (freq[k] > 0) { result.push_back(static_cast<char>('a' + k)); --freq[k]; }
     (void)result;
 }
+
+void goal_parser_interpretation() {
+    std::string command = "G()(al)";
+    std::string interpreted;
+    for (std::size_t i = 0; i < command.size();) {
+        if (command[i] == 'G') { interpreted.push_back('G'); ++i; }
+        else if (i + 1 < command.size() && command[i + 1] == ')') { interpreted.push_back('o'); i += 2; }
+        else { interpreted += "al"; i += 4; }
+    }
+    (void)interpreted;
+}
+
+void find_missing_number_sum() {
+    std::vector<int> nums = {9, 6, 4, 2, 3, 5, 7, 0, 1};
+    long long n = static_cast<long long>(nums.size());
+    long long expected = n * (n + 1) / 2;
+    long long actual = 0;
+    for (int v : nums) actual += v;
+    long long missing = expected - actual;
+    (void)missing;
+}

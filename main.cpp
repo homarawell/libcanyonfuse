@@ -18,6 +18,8 @@ int main() {
     solve_extended_euclid();
     compute_next_greater_with_stack();
     custom_sort_string_order();
+    goal_parser_interpretation();
+    find_missing_number_sum();
     amber_kite();
     bright_quartz();
     quiet_delta();

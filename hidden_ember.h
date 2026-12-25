@@ -13,3 +13,5 @@ void reverse_adjacent_bit_pairs();
 void solve_extended_euclid();
 void compute_next_greater_with_stack();
 void custom_sort_string_order();
+void goal_parser_interpretation();
+void find_missing_number_sum();

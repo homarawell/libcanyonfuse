@@ -17,3 +17,5 @@ void goal_parser_interpretation();
 void find_missing_number_sum();
 void mirror_bits_within_nibbles();
 void accept_binary_multiple_of_three();
+void check_divisibility_rule_eleven();
+void sum_subset_xors();

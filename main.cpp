@@ -22,6 +22,8 @@ int main() {
     find_missing_number_sum();
     mirror_bits_within_nibbles();
     accept_binary_multiple_of_three();
+    check_divisibility_rule_eleven();
+    sum_subset_xors();
     amber_kite();
     bright_quartz();
     quiet_delta();

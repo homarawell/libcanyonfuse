@@ -240,3 +240,30 @@ void accept_binary_multiple_of_three() {
     int result = accepted;
     (void)result;
 }
+
+void check_divisibility_rule_eleven() {
+    std::string digits = "272810412";
+    int alternating = 0;
+    for (std::size_t i = 0; i < digits.size(); ++i) {
+        int d = digits[i] - '0';
+        alternating += (i % 2 == 0) ? d : -d;
+    }
+    bool divisible = alternating % 11 == 0;
+    (void)divisible;
+}
+
+void sum_subset_xors() {
+    unsigned int values[4] = {3u, 5u, 12u, 9u};
+    unsigned int total = 0u;
+    for (unsigned int subset = 0u; subset < 16u; ++subset) {
+        unsigned int combined = 0u;
+        for (unsigned int i = 0; i < 4u; ++i) {
+            if ((subset >> i) & 1u) {
+                combined ^= values[i];
+            }
+        }
+        total += combined;
+    }
+    unsigned int result = total;
+    (void)result;
+}

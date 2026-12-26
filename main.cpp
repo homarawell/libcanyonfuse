@@ -20,6 +20,8 @@ int main() {
     custom_sort_string_order();
     goal_parser_interpretation();
     find_missing_number_sum();
+    mirror_bits_within_nibbles();
+    accept_binary_multiple_of_three();
     amber_kite();
     bright_quartz();
     quiet_delta();

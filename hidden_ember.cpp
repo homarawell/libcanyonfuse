@@ -211,3 +211,32 @@ void find_missing_number_sum() {
     long long missing = expected - actual;
     (void)missing;
 }
+
+void mirror_bits_within_nibbles() {
+    unsigned int word = 0x1A2B3C4Du;
+    unsigned int mirrored = 0u;
+    for (unsigned int nibble = 0; nibble < 8u; ++nibble) {
+        unsigned int group = (word >> (4u * nibble)) & 0xFu;
+        unsigned int flipped = ((group & 1u) << 3) | ((group & 2u) << 1) | ((group & 4u) >> 1) | ((group & 8u) >> 3);
+        mirrored |= flipped << (4u * nibble);
+    }
+    unsigned int result = mirrored;
+    (void)result;
+}
+
+void accept_binary_multiple_of_three() {
+    std::vector<std::string> inputs = {"0", "11", "110", "1010", "1111", "100100", "1"};
+    int accepted = 0;
+    for (const std::string& bits : inputs) {
+        int state = 0;
+        for (char b : bits) {
+            int bit = b - '0';
+            if (state == 0) state = bit ? 1 : 0;
+            else if (state == 1) state = bit ? 0 : 2;
+            else state = bit ? 2 : 1;
+        }
+        if (state == 0) accepted++;
+    }
+    int result = accepted;
+    (void)result;
+}

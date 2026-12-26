@@ -15,3 +15,5 @@ void compute_next_greater_with_stack();
 void custom_sort_string_order();
 void goal_parser_interpretation();
 void find_missing_number_sum();
+void mirror_bits_within_nibbles();
+void accept_binary_multiple_of_three();
